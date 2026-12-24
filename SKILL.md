@@ -1,13 +1,19 @@
 ---
 name: origin-plotting
-description: Create publication-ready chemistry figures from tabular data with optional automatic model fitting, including Origin-style PNG/PDF for users without Origin and real .opju projects when Origin is available. Use when the user asks to 用 Origin 绘图, 画化学实验图, or fit and plot lab data.
+description: Create publication-ready chemistry figures from tabular data with optional model fitting, Origin-style PNG/PDF when Origin is unavailable, and real .opju projects or exports on licensed Windows Origin. Use when the user asks to 用 Origin 绘图, 画化学实验图, fit and plot lab data, or produce an Origin project.
 ---
 
 # Chemistry plotting
 
-This is an agent-neutral skill. `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`,
-`.cursor/rules/`, `.windsurf/rules/`, `.github/copilot-instructions.md`, and
-`CONVENTIONS.md` are thin entrypoints to this file.
+This is an agent-neutral skill. Keep shared plotting rules in this file and
+open bundled scripts, requirements, or examples only when the selected mode
+needs them.
+
+Resolve scripts, requirements, references, and bundled examples relative to
+the directory containing this `SKILL.md`. Resolve user data and generated
+figures relative to the user's working directory; do not write outputs into
+the installed skill directory. The PowerShell examples below assume the skill
+directory is the current directory.
 
 Choose the renderer before doing anything else:
 
@@ -25,6 +31,7 @@ Choose the renderer before doing anything else:
 
 Never deliver an image with Origin's "demo" watermark. A Pillow-rendered figure
 is always watermark-free; call it "Origin-style" rather than an Origin export.
+Install a renderer's dependencies only when that renderer is needed.
 
 ## Fit choice
 

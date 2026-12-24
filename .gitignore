@@ -6,4 +6,5 @@ tests/_out_adv/
 __pycache__/
 *.opju
 *.pdf
+dist/
 Thumbs.db

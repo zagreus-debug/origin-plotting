@@ -41,5 +41,6 @@ foreach ($target in $targets.Values) {
     }
 }
 
+$global:LASTEXITCODE = 0
 Write-Output 'Restart the agent so it reloads skills.'
-Write-Output 'Cursor, Gemini CLI, Copilot, Windsurf and Aider use the adapter files in this repository.'
+Write-Output 'The installed origin-plotting skill is self-contained.'

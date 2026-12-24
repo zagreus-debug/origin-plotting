@@ -1,0 +1,4 @@
+interface:
+  display_name: "Origin Plotting"
+  short_description: "Create publication-ready chemistry plots and fits"
+  default_prompt: "Use $origin-plotting to plot and fit my chemistry data."

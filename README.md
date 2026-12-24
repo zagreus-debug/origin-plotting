@@ -3,6 +3,18 @@
 Publication-quality chemistry figures from tabular data, **with or without
 Origin**.
 
+## Direct download
+
+Ready to forward without cloning this repository:
+
+- [origin-plotting-skill.zip](https://github.com/zagreus-debug/origin-plotting/releases/latest/download/origin-plotting-skill.zip)
+- [SHA-256 checksum](https://github.com/zagreus-debug/origin-plotting/releases/latest/download/origin-plotting-skill.sha256)
+
+The archive contains a single top-level `origin-plotting` directory with the
+canonical instructions, runnable scripts, examples, requirements, license,
+Codex UI metadata, installer, and recipient instructions. Development
+adapters and test files are intentionally excluded from this runtime bundle.
+
 - **No Origin?** `scripts/plot_chem.py` renders a clean 300 dpi PNG/PDF with
   Pillow. No license, watermark, network, NumPy, pandas, or matplotlib needed.
   The lightweight PDF is raster; use advanced mode when a vector PDF is needed.
@@ -39,6 +51,30 @@ pip install -r requirements.txt
 
 Only `Pillow` is needed for plotting; `openpyxl` adds `.xlsx` input. Origin is
 optional. Python 3.9 or later.
+
+### Ready-to-forward package
+
+Extract the release zip directly into a Codex skills directory:
+
+```powershell
+Expand-Archive -LiteralPath '.\origin-plotting-skill.zip' `
+  -DestinationPath "$env:USERPROFILE\.codex\skills" -Force
+```
+
+For Claude Code, use `"$env:USERPROFILE\.claude\skills"` as the destination.
+Restart the agent, then install dependencies from the installed skill:
+
+```powershell
+python -m pip install -r "$env:USERPROFILE\.codex\skills\origin-plotting\requirements.txt"
+```
+
+Maintainers can rebuild the same release layout from a clean checkout:
+
+```powershell
+.\tools\build_skill_package.ps1
+```
+
+The script writes `dist\origin-plotting-skill.zip` and its checksum.
 
 ### Agent installation
 
